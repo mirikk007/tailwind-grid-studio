@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'none'; frame-src 'self' about:; base-uri 'none'; form-action 'none'"
+    />
+    <title>Grid Studio · Сетка для трёх экранов</title>
+
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <div>
+          <span class="logo"
+            ><svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 3H12V12H3Z M12 12H21V21H12Z M16 3H21V8H16Z M3 16H8V21H3Z" /></svg></span
+          >Grid Studio
+        </div>
+        <small>Локальный режим</small>
+      </header>
+      <h1>Сетка для трёх экранов</h1>
+      <p>Настройте колонки, проверьте ширину экрана и сохраните адаптивную страницу.</p>
+      <div id="alert" role="alert"></div>
+      <div class="pair">
+        <section>
+          <h2>Колонки</h2>
+          <div id="settings"></div>
+          <h3>Подписи плиток</h3>
+          <textarea id="labels" aria-label="Подписи" rows="7" maxlength="3000">
+Обзор
+Продажи
+Заказы
+Клиенты
+Доставка
+Склад
+Команда
+Расходы
+Отчёты</textarea>
+        </section>
+        <section>
+          <div class="line">
+            <h2>Макет</h2>
+            <strong class="note" id="current"></strong>
+          </div>
+          <input id="width" type="range" min="320" max="1440" value="1100" aria-label="Ширина" />
+          <div id="view"><iframe title="Макет" sandbox=""></iframe></div>
+          <div class="line"><code id="classes"></code><button id="save">Скачать HTML</button></div>
+        </section>
+      </div>
+
+      <footer>
+        <span
+          >На базе
+          <a href="https://github.com/tailwindlabs/tailwindcss">tailwindlabs/tailwindcss</a></span
+        ><a href="https://github.com/mirikk007/tailwind-grid-studio">Код и инструкция ↗</a>
+      </footer>
+    </main>
+    <script src="vendor/grid.js"></script>
+    <script src="extension.js"></script>
+    <script src="helpers.js"></script>
+  </body>
+</html>
